@@ -8,37 +8,40 @@ import { TodoDate } from "./TodoDate";
 export const Todo = () => {
 
     const [task, setTask] = useState([]);
-    const [dateTime, setDateTime] = useState();
-
 
     const handleFormSubmit = (inputValue) => {
-        if (!inputValue) {
+        const { id, content, checked } = inputValue
+        if (!content) {
             return
         }
-        if (task.includes(inputValue)) {
+        // if (task.includes(inputValue)) {
+        //     return
+        // }
+        const ifTodoContentMatched = task.find((curTask) => curTask.content == content)
+        if (ifTodoContentMatched) {
             return
         }
-        setTask((prev) => [...prev, inputValue]);
+        setTask((prev) => [...prev, { id, content, checked }]);
     }
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            const now = new Date();
-            const formattedDate = now.toLocaleDateString();
-            const formattedTime = now.toLocaleTimeString();
-            setDateTime(`${formattedDate} - ${formattedTime}`);
-        }, 1000)
-
-        return () => clearInterval(interval)
-    }, [])
-
     const handleDeleteTodo = (value) => {
-        const updatedTask = task.filter((curTask) => curTask != value)
+        const updatedTask = task.filter((curTask) => curTask.content != value)
         setTask(updatedTask);
     }
 
     const handleClearTodoData = () => {
         setTask([]);
+    }
+
+    const handleCheckedTodo = (value) =>{
+        const updatedTask = task.map((curTask) =>{
+            if(curTask.content == value){
+                return {...curTask,checked:!curTask.checked}
+            }else{
+                return curTask
+            }
+        })
+        setTask(updatedTask)
     }
 
     return (
@@ -51,9 +54,14 @@ export const Todo = () => {
             <section className="myUnOrdList">
                 <ul>
                     {
-                        task.map((curTask, index) => {
+                        task.map((curTask) => {
                             return (
-                                <TodoList key={index} data={curTask} onHandleDeleteTodo={handleDeleteTodo} />
+                                <TodoList 
+                                    key={curTask.id} 
+                                    data={curTask.content} 
+                                    checked = {curTask.checked}
+                                    onHandleDeleteTodo={handleDeleteTodo} 
+                                    onHandleCheckedTodo ={handleCheckedTodo}/>
                             )
                         })
                     }
