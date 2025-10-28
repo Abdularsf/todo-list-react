@@ -1,6 +1,7 @@
 import "./Todo.css"
 
 export const Todo = () =>{
+    return(
     <section className="todo-container">
         <header>
             <h1>Todo List</h1>
@@ -21,4 +22,5 @@ export const Todo = () =>{
             </form>
         </section>
     </section>
+    )
 }
