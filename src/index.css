@@ -1,0 +1,33 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "urbanist", sans-serif;
+}
+
+
+html{
+  font-size: 62.5%;
+}
+
+h1{
+  font-size: 3.2rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #fff;
+  font-weight: 900;
+}
+
+
+
+:root {
+  --primary-color:#1c2833;
+  --secondary-color:#fff;
+  --bg-color: #f7fcff;
+}
