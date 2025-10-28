@@ -5,9 +5,16 @@ import { TodoForm } from "./TodoForm";
 import { TodoList } from "./TodoList";
 import { TodoDate } from "./TodoDate";
 
+const todosKey = "reactTodo";
+
 export const Todo = () => {
 
-    const [task, setTask] = useState([]);
+    const [task, setTask] = useState(() =>{
+        const rawTodo = localStorage.getItem(todosKey);
+        if(!rawTodo) return[];
+        return JSON.parse(rawTodo);
+    }
+    );
 
     const handleFormSubmit = (inputValue) => {
         const { id, content, checked } = inputValue
@@ -23,6 +30,8 @@ export const Todo = () => {
         }
         setTask((prev) => [...prev, { id, content, checked }]);
     }
+
+    localStorage.setItem("reactTodo",JSON.stringify(task));
 
     const handleDeleteTodo = (value) => {
         const updatedTask = task.filter((curTask) => curTask.content != value)
